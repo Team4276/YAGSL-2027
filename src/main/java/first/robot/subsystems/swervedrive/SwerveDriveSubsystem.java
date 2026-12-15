@@ -99,7 +99,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
         drive::getPose,
         drive::resetOdometry,
         drive::getRobotRelativeSpeed,
-        (speeds, feedforwards) -> drive.setRobotRelativeChassisVelocities(speeds, feedforwards.linearForces()),
+        (speeds, feedforwards) -> drive.setRobotRelativeChassisSpeeds(speeds, feedforwards.linearForces()),
         new PPHolonomicDriveController(new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
         config,
         () -> MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED,
@@ -257,7 +257,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
    */
   public Command driveFieldRelative(SwerveInputStream stream)
   {
-    return run(() -> drive.setFieldRelativeChassisVelocities(stream.get())).withName("Drive Field Relative");
+    return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get())).withName("Drive Field Relative");
   }
 
   /**
