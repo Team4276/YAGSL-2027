@@ -1,12 +1,21 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
 }
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
+}
+
+
+sourceSets {
+    main {
+        java {
+            srcDirs 'src/main/java'
+        }
+    }
 }
 
 def ROBOT_MAIN_CLASS = "first.Main"
@@ -53,7 +62,7 @@ def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 wpi.java.runSimWithDebugJni = false
 
 // Set this to true to enable desktop support.
-def includeDesktopSupport = false
+def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.
@@ -83,6 +92,9 @@ dependencies {
 test {
     useJUnitPlatform()
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+    // Each test class gets its own JVM: a robot's devices keep their CAN IDs for the life of the
+    // JVM, so a second test class starting a robot could not create them again.
+    forkEvery = 1
 }
 
 // Simulation configuration (e.g. environment variables).

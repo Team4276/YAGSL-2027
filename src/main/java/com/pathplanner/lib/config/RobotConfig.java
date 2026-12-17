@@ -254,7 +254,7 @@ public class RobotConfig {
    * @param states Array of swerve module states
    * @return Robot-relative chassis speeds
    */
-  public ChassisVelocities toChassisVelocities(SwerveModuleVelocity[] states) {
+  public ChassisVelocities toChassisSpeeds(SwerveModuleVelocity[] states) {
     if (isHolonomic) {
       return swerveKinematics.toChassisVelocities(states);
     } else {
@@ -265,7 +265,7 @@ public class RobotConfig {
   }
 
   /**
-   * Convert chassis forces (passed as ChassisVelocities) to individual wheel force vectors
+   * Convert chassis forces (passed as ChassisSpeeds) to individual wheel force vectors
    *
    * @param chassisForces The linear X/Y force and torque acting on the whole robot
    * @return Array of individual wheel force vectors

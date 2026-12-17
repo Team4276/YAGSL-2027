@@ -23,7 +23,7 @@ class RobotContainerTest
     HAL.initialize();
   }
 
-@Test
+  @Test
   void robotContainerBuildsAndRuns()
   {
     RobotContainer container = new RobotContainer();
